@@ -1,0 +1,129 @@
+module SIMCOMP1 (clock, PC, IR, MBR, MAR, AC, r);
+  input clock;
+  output [10:0] PC, MAR;
+  output [15:0] IR, MBR, AC;
+  output [15:0] r;//to see the address
+  reg signed [15:0] AC,MBR;
+  reg [10:0] PC,MAR;
+  reg [15:0] Memory [0:63];
+  reg [2:0] state;
+  reg ZF,CF,OF,NF; // Flags
+reg M;//for mode bit 
+  parameter load = 4'b0001,
+   store = 4'b0010,
+   add = 4'b0011,
+   sub = 4'b0100,
+   mul = 4'b0101,
+   div = 4'b0110,
+   branch = 4'b0111,
+   BRZ = 4'b1000;
+
+  initial begin
+    // Program
+Memory[0] = 16'h180A;  // Load [10]
+Memory[1] = 16'h580B;  // Mul [11]
+Memory[2] = 16'h3005;  // Add 5
+Memory[3] = 16'h280C;  // Sub [12]
+// Data
+Memory[10] = 16'h0009;  // Data at memory address 10: 9
+Memory[11] = 16'hFFFC;  // Data at memory address 11: -4
+Memory[12] = 16'h0000;  // Data at memory address 12: 0
+
+    // Set the program counter at the start of the program
+    PC = 0;
+    state = 0;
+  end
+
+  always @(posedge clock) begin
+    if (state==0)
+      begin
+        MAR <= PC;
+        state <= 1;
+      end
+
+      else if(state==1) begin
+        IR <= Memory[MAR];
+        PC <= PC + 1;
+        state <= 2;
+      end
+
+      else if(state ==2) begin
+      M<=IR[11]
+          MAR <= IR[10:0];
+          state <= 3;
+       end 
+        else if(state == 3)begin
+        if(M==1)begin
+        if(IR[15:12]==store)MBR<=AC;
+        else MBR<=Memory[MAR];
+        end 
+        else if(M==0)begin
+        if(IR[15:12]==store)<=AC;
+        else MBR<={IR[10],IR[10],IR[10],IR[10],IR[10],IR[10:0]};
+        state<=4;
+        end
+     
+
+        else if (state ==4)
+          begin
+          state <=0;
+          
+          if(IR[15:12]==load)
+          begin 
+            AC <=MBR;
+            if(IR[10:0]==0)ZF<=1;
+            else ZF<=0;
+          end
+          
+         else  if(IR[15:12]==add)
+           begin
+              if(IR[10:0]==0)ZF<=1;
+            else ZF<=0;
+            {CF,AC}<=AC+MBR;
+            if(CF != AC[15])OF<=1;
+            if(OF!=1 && AC[15]==1)NF<=1;
+            if(AC==0)ZF<=1;
+            else ZF<=0;
+          end
+  else if(IR[15:12]==sub)
+           begin
+              if(IR[10:0]==0)ZF<=1;
+            else ZF<=0;
+            {CF,AC}<=AC-MBR;
+            if(CF != AC[15])OF<=1;
+            if(OF!=1 && AC[15]==1)NF<=1;
+            if(AC==0)ZF<=1;
+            else ZF<=0;
+          end
+
+ else if(IR[15:12]==mul)
+           begin
+              if(IR[10:0]==0)ZF<=1;
+            else ZF<=0;
+            {r,AC}<=AC*MBR;
+            if(CF != AC[15])OF<=1;
+            if(OF!=1 && AC[15]==1)NF<=1;
+            if(AC==0)ZF<=1;
+            else ZF<=0;
+          end
+
+
+ else if(IR[15:12]==branch)
+begin
+            PC <= MBR;
+          end
+ else if(IR[15:12]==BRZ)
+
+          begin
+            if (ZF ==1) 
+              PC <= MBR;
+            end
+             else if(IR[15:12]==store)
+begin 
+          MBR<=AC;
+          Memory[MAR]<=MBR;
+          end
+        r <= AC;
+end
+  end
+endmodule 

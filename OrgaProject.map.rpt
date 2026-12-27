@@ -1,0 +1,407 @@
+Analysis & Synthesis report for OrgaProject
+Sun Jun 18 13:46:48 2023
+Quartus II Version 9.0 Build 132 02/25/2009 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Analysis & Synthesis Source Files Read
+  5. Analysis & Synthesis Resource Usage Summary
+  6. Analysis & Synthesis Resource Utilization by Entity
+  7. Registers Removed During Synthesis
+  8. Removed Registers Triggering Further Register Optimizations
+  9. General Register Statistics
+ 10. Analysis & Synthesis Messages
+ 11. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2009 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                 ;
++------------------------------------+-----------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Sun Jun 18 13:46:48 2023   ;
+; Quartus II Version                 ; 9.0 Build 132 02/25/2009 SJ Web Edition ;
+; Revision Name                      ; OrgaProject                             ;
+; Top-level Entity Name              ; block                                   ;
+; Family                             ; Cyclone II                              ;
+; Total logic elements               ; 22                                      ;
+;     Total combinational functions  ; 11                                      ;
+;     Dedicated logic registers      ; 22                                      ;
+; Total registers                    ; 22                                      ;
+; Total pins                         ; 94                                      ;
+; Total virtual pins                 ; 0                                       ;
+; Total memory bits                  ; 0                                       ;
+; Embedded Multiplier 9-bit elements ; 0                                       ;
+; Total PLLs                         ; 0                                       ;
++------------------------------------+-----------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                            ;
++----------------------------------------------------------------+--------------------+--------------------+
+; Option                                                         ; Setting            ; Default Value      ;
++----------------------------------------------------------------+--------------------+--------------------+
+; Device                                                         ; EP2C20F484C7       ;                    ;
+; Top-level entity name                                          ; block              ; OrgaProject        ;
+; Family name                                                    ; Cyclone II         ; Stratix II         ;
+; Use Generated Physical Constraints File                        ; Off                ;                    ;
+; Use smart compilation                                          ; Off                ; Off                ;
+; Restructure Multiplexers                                       ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                            ; Off                ; Off                ;
+; Preserve fewer node names                                      ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                      ; Off                ; Off                ;
+; Verilog Version                                                ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                   ; VHDL93             ; VHDL93             ;
+; State Machine Processing                                       ; Auto               ; Auto               ;
+; Safe State Machine                                             ; Off                ; Off                ;
+; Extract Verilog State Machines                                 ; On                 ; On                 ;
+; Extract VHDL State Machines                                    ; On                 ; On                 ;
+; Ignore Verilog initial constructs                              ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                     ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                 ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                        ; On                 ; On                 ;
+; Parallel Synthesis                                             ; Off                ; Off                ;
+; DSP Block Balancing                                            ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                             ; On                 ; On                 ;
+; Power-Up Don't Care                                            ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                   ; Off                ; Off                ;
+; Remove Duplicate Registers                                     ; On                 ; On                 ;
+; Ignore CARRY Buffers                                           ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                         ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                          ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                      ; Off                ; Off                ;
+; Ignore LCELL Buffers                                           ; Off                ; Off                ;
+; Ignore SOFT Buffers                                            ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                 ; Off                ; Off                ;
+; Optimization Technique                                         ; Balanced           ; Balanced           ;
+; Carry Chain Length                                             ; 70                 ; 70                 ;
+; Auto Carry Chains                                              ; On                 ; On                 ;
+; Auto Open-Drain Pins                                           ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                          ; Off                ; Off                ;
+; Auto ROM Replacement                                           ; On                 ; On                 ;
+; Auto RAM Replacement                                           ; On                 ; On                 ;
+; Auto Shift Register Replacement                                ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                  ; On                 ; On                 ;
+; Strict RAM Replacement                                         ; Off                ; Off                ;
+; Allow Synchronous Control Signals                              ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                         ; Off                ; Off                ;
+; Auto RAM to Logic Cell Conversion                              ; Off                ; Off                ;
+; Auto Resource Sharing                                          ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                             ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                             ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                  ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing            ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives              ; Off                ; Off                ;
+; Timing-Driven Synthesis                                        ; Off                ; Off                ;
+; Show Parameter Settings Tables in Synthesis Report             ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                             ; Off                ; Off                ;
+; Synchronization Register Chain Length                          ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                   ; Normal compilation ; Normal compilation ;
+; HDL message level                                              ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report       ; 100                ; 100                ;
+; Number of Inverted Registers Reported in Synthesis Report      ; 100                ; 100                ;
+; Clock MUX Protection                                           ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                    ; Off                ; Off                ;
+; Block Design Naming                                            ; Auto               ; Auto               ;
+; SDC constraint protection                                      ; Off                ; Off                ;
+; Synthesis Effort                                               ; Auto               ; Auto               ;
+; Allows Asynchronous Clear Usage For Shift Register Replacement ; On                 ; On                 ;
+; Analysis & Synthesis Message Level                             ; Medium             ; Medium             ;
++----------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                 ;
++----------------------------------+-----------------+------------------------------------+------------------------------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                          ; File Name with Absolute Path ;
++----------------------------------+-----------------+------------------------------------+------------------------------+
+; Memory.v                         ; yes             ; User Verilog HDL File              ; C:/ORGAPROJ/Memory.v         ;
+; CPU.v                            ; yes             ; User Verilog HDL File              ; C:/ORGAPROJ/CPU.v            ;
+; block.bdf                        ; yes             ; User Block Diagram/Schematic File  ; C:/ORGAPROJ/block.bdf        ;
++----------------------------------+-----------------+------------------------------------+------------------------------+
+
+
++--------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary            ;
++---------------------------------------------+----------+
+; Resource                                    ; Usage    ;
++---------------------------------------------+----------+
+; Estimated Total logic elements              ; 22       ;
+;                                             ;          ;
+; Total combinational functions               ; 11       ;
+; Logic element usage by number of LUT inputs ;          ;
+;     -- 4 input functions                    ; 0        ;
+;     -- 3 input functions                    ; 1        ;
+;     -- <=2 input functions                  ; 10       ;
+;                                             ;          ;
+; Logic elements by mode                      ;          ;
+;     -- normal mode                          ; 2        ;
+;     -- arithmetic mode                      ; 9        ;
+;                                             ;          ;
+; Total registers                             ; 22       ;
+;     -- Dedicated logic registers            ; 22       ;
+;     -- I/O registers                        ; 0        ;
+;                                             ;          ;
+; I/O pins                                    ; 94       ;
+; Maximum fan-out node                        ; pin_name ;
+; Maximum fan-out                             ; 22       ;
+; Total fan-out                               ; 76       ;
+; Average fan-out                             ; 0.60     ;
++---------------------------------------------+----------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                         ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------+--------------+
+; Compilation Hierarchy Node ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name ; Library Name ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------+--------------+
+; |block                     ; 11 (0)            ; 22 (0)       ; 0           ; 0            ; 0       ; 0         ; 94   ; 0            ; |block              ; work         ;
+;    |CPU:inst|              ; 11 (11)           ; 22 (22)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |block|CPU:inst     ; work         ;
++----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++--------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                   ;
++----------------------------------------+---------------------------------------------+
+; Register name                          ; Reason for Removal                          ;
++----------------------------------------+---------------------------------------------+
+; CPU:inst|memory_wr                     ; Lost fanout                                 ;
+; CPU:inst|state[0..2]                   ; Stuck at GND due to stuck port data_in      ;
+; CPU:inst|NF                            ; Stuck at GND due to stuck port data_in      ;
+; CPU:inst|OF                            ; Stuck at GND due to stuck port data_in      ;
+; CPU:inst|CF                            ; Stuck at GND due to stuck port data_in      ;
+; CPU:inst|AC[0..15]                     ; Stuck at GND due to stuck port data_in      ;
+; CPU:inst|memory_rd                     ; Stuck at GND due to stuck port data_in      ;
+; Memory:inst1|data_out[0..15]           ; Stuck at GND due to stuck port clock_enable ;
+; CPU:inst|IR_reg[0..15]                 ; Stuck at GND due to stuck port data_in      ;
+; CPU:inst|IR[0..15]                     ; Stuck at GND due to stuck port data_in      ;
+; CPU:inst|ZF                            ; Stuck at VCC due to stuck port data_in      ;
+; Total Number of Removed Registers = 73 ;                                             ;
++----------------------------------------+---------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                          ;
++--------------------+---------------------------+-------------------------------------------------------------------------------------+
+; Register name      ; Reason for Removal        ; Registers Removed due to This Register                                              ;
++--------------------+---------------------------+-------------------------------------------------------------------------------------+
+; CPU:inst|memory_rd ; Stuck at GND              ; Memory:inst1|data_out[0], Memory:inst1|data_out[1], Memory:inst1|data_out[2],       ;
+;                    ; due to stuck port data_in ; Memory:inst1|data_out[3], Memory:inst1|data_out[4], Memory:inst1|data_out[5],       ;
+;                    ;                           ; Memory:inst1|data_out[6], Memory:inst1|data_out[7], Memory:inst1|data_out[8],       ;
+;                    ;                           ; Memory:inst1|data_out[9], Memory:inst1|data_out[10], Memory:inst1|data_out[11],     ;
+;                    ;                           ; Memory:inst1|data_out[12], Memory:inst1|data_out[13], Memory:inst1|data_out[14],    ;
+;                    ;                           ; Memory:inst1|data_out[15], CPU:inst|IR_reg[15], CPU:inst|IR_reg[14],                ;
+;                    ;                           ; CPU:inst|IR_reg[13], CPU:inst|IR_reg[12], CPU:inst|IR_reg[11], CPU:inst|IR_reg[10], ;
+;                    ;                           ; CPU:inst|IR_reg[9], CPU:inst|IR_reg[8], CPU:inst|IR_reg[7], CPU:inst|IR_reg[6],     ;
+;                    ;                           ; CPU:inst|IR_reg[5], CPU:inst|IR_reg[4], CPU:inst|IR_reg[3], CPU:inst|IR_reg[2],     ;
+;                    ;                           ; CPU:inst|IR_reg[1], CPU:inst|IR_reg[0], CPU:inst|IR[15], CPU:inst|IR[14],           ;
+;                    ;                           ; CPU:inst|IR[13], CPU:inst|IR[12], CPU:inst|IR[11], CPU:inst|IR[10], CPU:inst|IR[9], ;
+;                    ;                           ; CPU:inst|IR[8], CPU:inst|IR[7], CPU:inst|IR[6], CPU:inst|IR[5], CPU:inst|IR[4],     ;
+;                    ;                           ; CPU:inst|IR[3], CPU:inst|IR[2], CPU:inst|IR[1], CPU:inst|IR[0]                      ;
++--------------------+---------------------------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 22    ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 9.0 Build 132 02/25/2009 SJ Web Edition
+    Info: Processing started: Sun Jun 18 13:46:48 2023
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off OrgaProject -c OrgaProject
+Info: Found 1 design units, including 1 entities, in source file Memory.v
+    Info: Found entity 1: Memory
+Info: Found 1 design units, including 1 entities, in source file CPU.v
+    Info: Found entity 1: CPU
+Info: Found 1 design units, including 1 entities, in source file SIMCOMP1.v
+    Info: Found entity 1: SIMCOMP1
+Info: Found 1 design units, including 1 entities, in source file block.bdf
+    Info: Found entity 1: block
+Info: Elaborating entity "block" for the top level hierarchy
+Info: Elaborating entity "CPU" for hierarchy "CPU:inst"
+Warning (10036): Verilog HDL or VHDL warning at CPU.v(20): object "MAR_reg" assigned a value but never read
+Warning (10036): Verilog HDL or VHDL warning at CPU.v(21): object "MBR_reg" assigned a value but never read
+Warning (10858): Verilog HDL warning at CPU.v(24): object rd used but never assigned
+Warning (10858): Verilog HDL warning at CPU.v(25): object wr used but never assigned
+Warning (10858): Verilog HDL warning at CPU.v(26): object opcode used but never assigned
+Info (10264): Verilog HDL Case Statement information at CPU.v(29): all case item expressions in this case statement are onehot
+Warning (10034): Output port "MAR[10]" at CPU.v(9) has no driver
+Warning (10034): Output port "MAR[9]" at CPU.v(9) has no driver
+Warning (10034): Output port "MAR[8]" at CPU.v(9) has no driver
+Warning (10034): Output port "MAR[7]" at CPU.v(9) has no driver
+Warning (10034): Output port "MAR[6]" at CPU.v(9) has no driver
+Warning (10034): Output port "MAR[5]" at CPU.v(9) has no driver
+Warning (10034): Output port "MAR[4]" at CPU.v(9) has no driver
+Warning (10034): Output port "MAR[3]" at CPU.v(9) has no driver
+Warning (10034): Output port "MAR[2]" at CPU.v(9) has no driver
+Warning (10034): Output port "MAR[1]" at CPU.v(9) has no driver
+Warning (10034): Output port "MAR[0]" at CPU.v(9) has no driver
+Warning (10034): Output port "MBR[15]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[14]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[13]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[12]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[11]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[10]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[9]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[8]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[7]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[6]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[5]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[4]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[3]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[2]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[1]" at CPU.v(10) has no driver
+Warning (10034): Output port "MBR[0]" at CPU.v(10) has no driver
+Warning (10030): Net "rd" at CPU.v(24) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "wr" at CPU.v(25) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "opcode.0000" at CPU.v(26) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "opcode.0001" at CPU.v(26) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "opcode.0010" at CPU.v(26) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "opcode.0011" at CPU.v(26) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "opcode.0100" at CPU.v(26) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "opcode.0110" at CPU.v(26) has no driver or initial value, using a default initial value '0'
+Warning (10030): Net "opcode.0111" at CPU.v(26) has no driver or initial value, using a default initial value '0'
+Info: Elaborating entity "Memory" for hierarchy "Memory:inst1"
+Warning: Output pins are stuck at VCC or GND
+    Warning (13410): Pin "ZF" is stuck at VCC
+    Warning (13410): Pin "CF" is stuck at GND
+    Warning (13410): Pin "OF" is stuck at GND
+    Warning (13410): Pin "NF" is stuck at GND
+    Warning (13410): Pin "AC[15]" is stuck at GND
+    Warning (13410): Pin "AC[14]" is stuck at GND
+    Warning (13410): Pin "AC[13]" is stuck at GND
+    Warning (13410): Pin "AC[12]" is stuck at GND
+    Warning (13410): Pin "AC[11]" is stuck at GND
+    Warning (13410): Pin "AC[10]" is stuck at GND
+    Warning (13410): Pin "AC[9]" is stuck at GND
+    Warning (13410): Pin "AC[8]" is stuck at GND
+    Warning (13410): Pin "AC[7]" is stuck at GND
+    Warning (13410): Pin "AC[6]" is stuck at GND
+    Warning (13410): Pin "AC[5]" is stuck at GND
+    Warning (13410): Pin "AC[4]" is stuck at GND
+    Warning (13410): Pin "AC[3]" is stuck at GND
+    Warning (13410): Pin "AC[2]" is stuck at GND
+    Warning (13410): Pin "AC[1]" is stuck at GND
+    Warning (13410): Pin "AC[0]" is stuck at GND
+    Warning (13410): Pin "data_out[15]" is stuck at GND
+    Warning (13410): Pin "data_out[14]" is stuck at GND
+    Warning (13410): Pin "data_out[13]" is stuck at GND
+    Warning (13410): Pin "data_out[12]" is stuck at GND
+    Warning (13410): Pin "data_out[11]" is stuck at GND
+    Warning (13410): Pin "data_out[10]" is stuck at GND
+    Warning (13410): Pin "data_out[9]" is stuck at GND
+    Warning (13410): Pin "data_out[8]" is stuck at GND
+    Warning (13410): Pin "data_out[7]" is stuck at GND
+    Warning (13410): Pin "data_out[6]" is stuck at GND
+    Warning (13410): Pin "data_out[5]" is stuck at GND
+    Warning (13410): Pin "data_out[4]" is stuck at GND
+    Warning (13410): Pin "data_out[3]" is stuck at GND
+    Warning (13410): Pin "data_out[2]" is stuck at GND
+    Warning (13410): Pin "data_out[1]" is stuck at GND
+    Warning (13410): Pin "data_out[0]" is stuck at GND
+    Warning (13410): Pin "IR[15]" is stuck at GND
+    Warning (13410): Pin "IR[14]" is stuck at GND
+    Warning (13410): Pin "IR[13]" is stuck at GND
+    Warning (13410): Pin "IR[12]" is stuck at GND
+    Warning (13410): Pin "IR[11]" is stuck at GND
+    Warning (13410): Pin "IR[10]" is stuck at GND
+    Warning (13410): Pin "IR[9]" is stuck at GND
+    Warning (13410): Pin "IR[8]" is stuck at GND
+    Warning (13410): Pin "IR[7]" is stuck at GND
+    Warning (13410): Pin "IR[6]" is stuck at GND
+    Warning (13410): Pin "IR[5]" is stuck at GND
+    Warning (13410): Pin "IR[4]" is stuck at GND
+    Warning (13410): Pin "IR[3]" is stuck at GND
+    Warning (13410): Pin "IR[2]" is stuck at GND
+    Warning (13410): Pin "IR[1]" is stuck at GND
+    Warning (13410): Pin "IR[0]" is stuck at GND
+    Warning (13410): Pin "MAR[10]" is stuck at GND
+    Warning (13410): Pin "MAR[9]" is stuck at GND
+    Warning (13410): Pin "MAR[8]" is stuck at GND
+    Warning (13410): Pin "MAR[7]" is stuck at GND
+    Warning (13410): Pin "MAR[6]" is stuck at GND
+    Warning (13410): Pin "MAR[5]" is stuck at GND
+    Warning (13410): Pin "MAR[4]" is stuck at GND
+    Warning (13410): Pin "MAR[3]" is stuck at GND
+    Warning (13410): Pin "MAR[2]" is stuck at GND
+    Warning (13410): Pin "MAR[1]" is stuck at GND
+    Warning (13410): Pin "MAR[0]" is stuck at GND
+    Warning (13410): Pin "MBR[15]" is stuck at GND
+    Warning (13410): Pin "MBR[14]" is stuck at GND
+    Warning (13410): Pin "MBR[13]" is stuck at GND
+    Warning (13410): Pin "MBR[12]" is stuck at GND
+    Warning (13410): Pin "MBR[11]" is stuck at GND
+    Warning (13410): Pin "MBR[10]" is stuck at GND
+    Warning (13410): Pin "MBR[9]" is stuck at GND
+    Warning (13410): Pin "MBR[8]" is stuck at GND
+    Warning (13410): Pin "MBR[7]" is stuck at GND
+    Warning (13410): Pin "MBR[6]" is stuck at GND
+    Warning (13410): Pin "MBR[5]" is stuck at GND
+    Warning (13410): Pin "MBR[4]" is stuck at GND
+    Warning (13410): Pin "MBR[3]" is stuck at GND
+    Warning (13410): Pin "MBR[2]" is stuck at GND
+    Warning (13410): Pin "MBR[1]" is stuck at GND
+    Warning (13410): Pin "MBR[0]" is stuck at GND
+    Warning (13410): Pin "state[2]" is stuck at GND
+    Warning (13410): Pin "state[1]" is stuck at GND
+    Warning (13410): Pin "state[0]" is stuck at GND
+Info: 1 registers lost all their fanouts during netlist optimizations. The first 1 are displayed below.
+    Info: Register "CPU:inst|memory_wr" lost all its fanouts during netlist optimizations.
+Info: Generated suppressed messages file C:/ORGAPROJ/OrgaProject.map.smsg
+Info: Implemented 116 device resources after synthesis - the final resource count might be different
+    Info: Implemented 1 input pins
+    Info: Implemented 93 output pins
+    Info: Implemented 22 logic cells
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 124 warnings
+    Info: Peak virtual memory: 231 megabytes
+    Info: Processing ended: Sun Jun 18 13:46:48 2023
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:00
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in C:/ORGAPROJ/OrgaProject.map.smsg.
+
+
